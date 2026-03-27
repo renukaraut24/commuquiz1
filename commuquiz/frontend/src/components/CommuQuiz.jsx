@@ -18,25 +18,40 @@ export default function CommuQuiz({
   // Selection screen if no mode given
   if (!selectedMode) {
     return (
-      <div className="min-h-screen bg-gray-950 text-white flex items-center justify-center p-6">
-        <div className="text-center max-w-md w-full">
-          <h1 className="text-5xl font-black text-teal-400 mb-2">CommuQuiz</h1>
-          <p className="text-gray-400 mb-10 text-lg">AI-powered real-time quiz engine</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+      <div className="min-h-screen bg-black text-white flex items-center justify-center p-6 relative overflow-hidden">
+        {/* Subtle background decoration */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-20 left-10 w-72 h-72 bg-gray-800 opacity-20 rounded-full blur-3xl" />
+          <div className="absolute bottom-20 right-10 w-96 h-96 bg-gray-700 opacity-20 rounded-full blur-3xl" />
+        </div>
+
+        <div className="text-center max-w-md w-full relative z-10 space-y-8">
+          <div>
+            <div className="inline-flex items-center justify-center w-24 h-24 bg-gray-800 rounded-3xl mb-6 shadow-2xl">
+              <span className="text-4xl">⚡</span>
+            </div>
+            <h1 className="text-6xl font-black text-white mb-4">
+              CommuQuiz
+            </h1>
+            <p className="text-gray-300 text-xl">AI-powered real-time quiz engine</p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <button
               onClick={() => setSelectedMode('host')}
-              className="bg-teal-500 hover:bg-teal-600 text-white font-bold py-4 px-8 rounded-xl text-lg transition"
+              className="px-10 py-5 rounded-3xl bg-white hover:bg-gray-200 text-black font-bold text-lg transition-all duration-300 transform hover:scale-105 shadow-2xl"
             >
               🎮 I am a Host
             </button>
             <button
               onClick={() => setSelectedMode('player')}
-              className="bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 px-8 rounded-xl text-lg transition"
+              className="px-10 py-5 rounded-3xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-lg transition-all duration-300 transform hover:scale-105 shadow-2xl border border-gray-700"
             >
               🙋 I am a Player
             </button>
           </div>
-          <p className="text-xs text-gray-600 mt-8">Powered by CommuQuiz Engine</p>
+
+          <p className="text-gray-400 text-sm">Join live quiz rooms in 3 seconds • Powered by AI</p>
         </div>
       </div>
     );
